@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Check-in | Sonnenwölkchen</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ein kleiner Blick auf dich</p>
+          <h1>Sonnenwölkchen</h1>
+        </div>
+        <nav class="nav-pill" aria-label="Hauptnavigation">
+          <a href="index.html">Start</a>
+          <a href="tips.html">Tipps</a>
+          <a class="active" href="mood.html">Check-in</a>
+        </nav>
+      </header>
+
+      <main class="page-card mood-card">
+        <div class="page-heading">
+          <div>
+            <p class="soft-badge">💛 wie geht es dir gerade?</p>
+            <h2>Deine Stimmung heute</h2>
+          </div>
+        </div>
+
+        <p class="mood-copy">Du musst nichts erklären. Wähle einfach, wie es dir gerade geht.</p>
+
+        <div class="mood-grid" id="moodGrid"></div>
+        <p class="mood-result" id="moodResult">Noch keine Auswahl.</p>
+
+        <div class="mood-actions">
+          <a class="btn btn-secondary" href="index.html">Zurück zur Startseite</a>
+          <a class="btn btn-primary" href="tips.html">Noch einmal Tipps</a>
+        </div>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

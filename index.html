@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ANKER</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-backdrop"></div>
+
+    <div class="phone-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="brandGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F7E0B1" />
+                  <stop offset="50%" stop-color="#8FA589" />
+                  <stop offset="100%" stop-color="#4C605E" />
+                </linearGradient>
+              </defs>
+              <rect x="8" y="8" width="48" height="48" rx="16" fill="url(#brandGlow)" />
+              <path d="M32 20c4.4 0 8 3.1 8 7.4 0 2.2-1 4.2-2.4 5.8 4.1 1.9 6.8 6 6.8 10.8 0 6.8-5.2 11.2-12.2 11.2s-12.2-4.4-12.2-11.2c0-4.8 2.7-8.9 6.8-10.8-1.4-1.6-2.4-3.6-2.4-5.8 0-4.3 3.6-7.4 8-7.4z" fill="white" opacity="0.94" />
+              <path d="M32 25.2c1.6 0 2.9 1.3 2.9 2.8 0 1.2-.7 2.2-1.7 2.7-.2-.9-.8-1.6-1.7-2-1.3-.4-2.3-.8-2.3-1.7 0-1.5 1.3-2.8 2.8-2.8z" fill="#4C605E" opacity="0.9" />
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <p class="brand-name">ANKER</p>
+            <p class="brand-subtitle" id="weatherLabel">Lade Wetter…</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button settings-button" id="settingsButton" aria-label="Einstellungen öffnen" aria-expanded="false">
+            <span>⚙️</span>
+          </button>
+          <button class="icon-button theme-toggle" id="themeToggle" aria-label="Dark Mode umschalten" aria-pressed="false">
+            <span class="theme-toggle__icon">☀️</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="settings-menu hidden" id="settingsMenu" role="dialog" aria-label="Einstellungen">
+        <div class="settings-menu__card">
+          <div class="settings-menu__header">
+            <h3>Einstellungen</h3>
+            <button class="icon-button settings-close" id="settingsCloseButton" aria-label="Einstellungen schließen">✕</button>
+          </div>
+
+          <div class="settings-section">
+            <p class="eyebrow">VERTRAUTE PERSONEN</p>
+            <div class="settings-list" id="settingsTrustedPeopleList"></div>
+            <form class="trusted-people-form settings-form" id="settingsTrustedPeopleForm">
+              <input type="text" id="settingsTrustedPersonInput" maxlength="24" placeholder="Name hinzufügen" autocomplete="name" />
+              <button type="submit" class="primary-button">Hinzufügen</button>
+            </form>
+          </div>
+
+          <div class="settings-section">
+            <p class="eyebrow">KONTO</p>
+            <button class="ghost-button settings-reset-button" id="resetOnboardingButton" type="button">Neu einloggen</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="name-entry-overlay" id="nameEntryOverlay">
+        <div class="name-entry-card">
+          <div class="name-entry-step" id="nameEntryStep">
+            <p class="eyebrow">WILLKOMMEN</p>
+            <h2>Wie darf ich dich nennen?</h2>
+            <p class="name-entry-copy">Dein Name wird einmal gespeichert und danach für die Begrüßung verwendet.</p>
+            <form class="name-entry-form" id="nameEntryForm">
+              <input type="text" id="nameInput" maxlength="24" placeholder="Dein Name" autocomplete="given-name" />
+              <button type="submit" class="primary-button">Weiter</button>
+            </form>
+          </div>
+
+          <div class="name-entry-step hidden" id="trustedPeopleStep">
+            <p class="eyebrow">SCHRITT 2</p>
+            <h2>Wen möchtest du bei dir haben?</h2>
+            <p class="name-entry-copy">Füge vertraute Personen hinzu – oder überspringe das, wenn du gerade nur für dich sein willst.</p>
+
+            <form class="trusted-people-form" id="trustedPeopleForm">
+              <input type="text" id="trustedPersonInput" maxlength="24" placeholder="Name hinzufügen" autocomplete="name" />
+              <button type="submit" class="primary-button">Hinzufügen</button>
+            </form>
+
+            <div class="trusted-people-list" id="trustedPeopleList"></div>
+
+            <div class="trusted-people-actions">
+              <button type="button" class="ghost-button" id="trustedPeopleSkipButton">Überspringen</button>
+              <button type="button" class="primary-button" id="trustedPeopleFinishButton">Fertig</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="popup-overlay hidden" id="rescuePopupOverlay" role="dialog" aria-modal="true" aria-label="Unterstützung">
+        <div class="popup-card">
+          <button class="icon-button popup-close" id="rescuePopupClose" type="button" aria-label="Popup schließen">✕</button>
+          <p class="eyebrow">DU HAST ES NICHT ALLEIN</p>
+          <h3>Du kannst gerade eine vertraute Person anschreiben.</h3>
+          <p class="popup-copy">Wenn du möchtest, schreib einfach kurz, dass du gerade einen ruhigen Moment brauchst. Das ist vollkommen okay.</p>
+          <div class="popup-actions">
+            <button class="ghost-button" id="rescuePopupDismissButton" type="button">Schließen</button>
+            <button class="primary-button" id="rescuePopupGoButton" type="button">Zur Hilfe</button>
+          </div>
+        </div>
+      </div>
+
+      <main class="screen active" id="homeScreen">
+        <section class="hero-card">
+          <div class="hero-heading">
+            <p class="eyebrow">START</p>
+            <h1>Hallo <span id="userNameDisplay">Sarah</span>!<br />Wie geht's dir?</h1>
+          </div>
+
+          <label class="slider-card" for="moodSlider">
+            <div class="slider-labels">
+              <span>😔</span>
+              <span>😊</span>
+            </div>
+            <input type="range" id="moodSlider" min="1" max="10" value="4" />
+            <div class="slider-value" id="sliderValue">4/10</div>
+          </label>
+
+          <button class="primary-button" id="rescueButton">Brauche gerade Hilfe</button>
+
+          <div class="home-daily-grid">
+            <div class="daily-card today-card">
+              <div class="daily-card__header">
+                <p class="eyebrow">FÜR DICH HEUTE</p>
+                <span class="daily-card__badge">Heute</span>
+              </div>
+              <h3 id="todayHeadline">Heute ist ein ruhiger Tag</h3>
+              <p id="todayTip">Nimm dir nur einen kleinen Augenblick für dich.</p>
+            </div>
+
+            <div class="daily-card anchor-card">
+              <p class="eyebrow">EIN KLEINER ANKER</p>
+              <p id="dailyAnchor">„Du darfst langsam werden.“</p>
+            </div>
+          </div>
+
+          <div class="quick-help-card">
+            <div class="quick-help__header">
+              <p class="eyebrow">SCHNELLHILFE</p>
+            </div>
+            <div class="quick-help-actions">
+              <button class="quick-help-button" data-action="breathe">🫁<span>Atmen</span></button>
+              <button class="quick-help-button" data-action="pause">🪷<span>Pause</span></button>
+              <button class="quick-help-button" data-action="write">✍️<span>Schreiben</span></button>
+            </div>
+
+            <div class="breath-visual" id="breathVisual">
+              <div class="breath-ring" id="breathRing"></div>
+              <div class="breath-copy">
+                <p id="breathPhase">Klicke auf Atmen</p>
+                <span id="breathHint">Ein ruhiger Kreis begleitet deine Atmung.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="support-card" id="supportCard">
+            <div class="support-card__header">
+              <p class="eyebrow">VERTRAUTE NÄHE</p>
+              <span class="support-card__badge" id="supportBadge">Heute mein Anker</span>
+            </div>
+            <p class="support-card__copy">Wenn es gerade schwer ist, kannst du dir einen ruhigen Satz vorbereiten.</p>
+            <div class="support-card__row">
+              <select class="support-select" id="trustedPersonSelect">
+                <option value="">Niemand ausgewählt</option>
+              </select>
+              <button class="ghost-button support-mini-button" id="markAnchorButton" type="button">Anker</button>
+            </div>
+            <div class="support-card__actions">
+              <button class="ghost-button" id="generateSupportMessageButton" type="button">Neu generieren</button>
+              <button class="primary-button" id="copySupportMessageButton" type="button">Kopieren</button>
+            </div>
+            <p class="support-card__message" id="supportMessageText">Ich brauche gerade einen ruhigen Moment mit dir.</p>
+            <p class="support-card__status" id="supportStatusText">Wähle eine vertraute Person oder lass den Satz generieren.</p>
+          </div>
+
+          <div class="checkin-card">
+            <p class="eyebrow">MINI-CHECK-IN</p>
+            <p class="checkin-copy">Wie fühlst du dich gerade?</p>
+            <div class="checkin-actions">
+              <button class="checkin-chip" data-state="calm">Ruhig</button>
+              <button class="checkin-chip" data-state="tired">Müde</button>
+              <button class="checkin-chip" data-state="overwhelmed">Überfordert</button>
+            </div>
+            <p class="checkin-status" id="checkinStatus">Noch kein Eintrag heute.</p>
+          </div>
+        </section>
+      </main>
+
+      <main class="screen" id="rescueScreen">
+        <section class="screen-card">
+          <div class="section-title-row">
+            <div>
+              <p class="eyebrow">ERSTE HILFE</p>
+              <h2>Rescue</h2>
+            </div>
+          </div>
+
+          <div class="support-card support-card--compact" id="rescueSupportCard">
+            <div class="support-card__header">
+              <p class="eyebrow">WENN ES SCHWER WIRD</p>
+              <span class="support-card__badge">Nähe</span>
+            </div>
+            <p class="support-card__message" id="rescueSupportText">Vielleicht möchtest du gerade jemandem schreiben, der dir vertraut ist.</p>
+            <div class="support-card__actions">
+              <button class="ghost-button" id="rescueSupportGenerateButton" type="button">Neu</button>
+              <button class="primary-button" id="rescueSupportCopyButton" type="button">Kopieren</button>
+            </div>
+          </div>
+
+          <div class="breath-circle" id="rescueBreathCircle" role="button" tabindex="0" aria-label="Atemübung starten oder pausieren">
+            <p id="rescueBreathLabel">Tippe zum Start</p>
+            <strong id="rescueBreathTime">4s</strong>
+            <span id="rescueBreathHint">Einatmen • Halten • Ausatmen</span>
+          </div>
+
+          <button class="ghost-button rescue-control" id="rescueControlButton" type="button">Starten</button>
+
+          <div class="subsection-card">
+            <h3>5-4-3-2-1 Technik</h3>
+            <div class="grid-card-list">
+              <div class="mini-card">5 Dinge, die du siehst</div>
+              <div class="mini-card">4 Dinge, die du fühlst</div>
+              <div class="mini-card">3 Dinge, die du hörst</div>
+              <div class="mini-card">2 Dinge, die du riechst</div>
+              <div class="mini-card">1 Ding, das du schmeckst</div>
+            </div>
+          </div>
+
+          <button class="primary-button secondary">Safe-Space</button>
+        </section>
+      </main>
+
+      <main class="screen" id="tipsScreen">
+        <section class="screen-card">
+          <div class="section-title-row">
+            <div>
+              <p class="eyebrow">TIPPS</p>
+              <h2>Ratgeber</h2>
+            </div>
+          </div>
+
+          <div class="guide-card" id="pippaGuideCard">
+            <div class="guide-card__icon" id="pippaDuck">🦆</div>
+            <div class="guide-card__content">
+              <h3>Mein Guide: Pippa</h3>
+              <p class="guide-card__intro" id="pippaGuideIntro">Ich bin Pippa, deine kleine Ente, und begleite dich durch schwere Momente mit ruhigen Schritten, sanften Tipps und viel Geduld.</p>
+              <p class="guide-card__message" id="pippaGuideText"></p>
+            </div>
+          </div>
+
+          <div class="support-card support-card--prompt hidden" id="tipsSupportPrompt">
+            <div class="support-card__header">
+              <p class="eyebrow">WENN ES HEUTE BESONDER SCHWER IST</p>
+              <span class="support-card__badge">Nähe</span>
+            </div>
+            <p class="support-card__message" id="tipsSupportText">Vielleicht ist es gerade hilfreich, einen ruhigen Satz an jemanden zu schicken.</p>
+            <div class="support-card__actions">
+              <button class="ghost-button" id="tipsSupportGenerateButton" type="button">Neu</button>
+              <button class="primary-button" id="tipsSupportCopyButton" type="button">Kopieren</button>
+            </div>
+          </div>
+
+          <div class="swipe-section">
+            <div class="swipe-header">
+              <div>
+                <p class="eyebrow">SWIPE-LEITFADEN</p>
+                <h3>Wähle einen kleinen Schritt</h3>
+              </div>
+              <span class="swipe-counter">
+                <span id="swipeCounter">1/10</span>
+                <span class="swipe-stack-label" id="swipeStackLabel">• Stapel 1/3</span>
+              </span>
+            </div>
+
+            <div class="swipe-card" id="swipeCard">
+              <div class="swipe-card__emoji" id="swipeEmoji">☕</div>
+              <div class="swipe-card__content">
+                <h4 id="swipeTitle">Eine warme Tasse trinken</h4>
+                <p id="swipeDescription">Halte eine Tasse Tee oder Kakao in beiden Händen und nimm bewusst einen langsamen Schluck. Das macht den Moment etwas weicher.</p>
+              </div>
+              <p class="swipe-hint">Wische nach rechts für „machen“ oder nach links für „später“.</p>
+              <div class="swipe-actions">
+                <button class="swipe-action swipe-action--secondary" data-action="skip">Später</button>
+                <button class="swipe-action swipe-action--primary" data-action="keep">Machen</button>
+              </div>
+            </div>
+
+            <p class="swipe-footer" id="swipeFooter">Ein kleiner Schritt reicht – du musst nichts Großes schaffen.</p>
+          </div>
+
+          <div class="category-block">
+            <h3>WÄRME & KÖRPER</h3>
+            <div class="tip-tile-row">
+              <div class="tip-tile">💧<span>Glas Wasser trinken</span></div>
+              <div class="tip-tile">🌤️<span>Fenster auf machen</span></div>
+              <div class="tip-tile">🧼<span>Hände mit warmem Wasser waschen</span></div>
+              <div class="tip-tile">🧣<span>Eine kuschelige Decke nehmen</span></div>
+              <div class="tip-tile">☕<span>Etwas Warmes trinken</span></div>
+              <div class="tip-tile">🧘<span>5 Minuten dehnen</span></div>
+            </div>
+          </div>
+
+          <div class="category-block">
+            <h3>ATEM & KOPF</h3>
+            <div class="tip-tile-row">
+              <div class="tip-tile">🌬️<span>4 Sekunden einatmen, 6 ausatmen</span></div>
+              <div class="tip-tile">📝<span>Eine Zeile schreiben</span></div>
+              <div class="tip-tile">🪞<span>Kurze Pause vor dem Spiegel</span></div>
+              <div class="tip-tile">🎧<span>Ruhige Musik oder Naturgeräusche</span></div>
+              <div class="tip-tile">📵<span>Kurzen Bildschirm-Reset machen</span></div>
+              <div class="tip-tile">🧠<span>Einfach nur sitzen und atmen</span></div>
+            </div>
+          </div>
+
+          <div class="category-block">
+            <h3>STIMMUNG & HERZ</h3>
+            <div class="tip-tile-row">
+              <div class="tip-tile">🫶<span>Eine liebe Nachricht schreiben</span></div>
+              <div class="tip-tile">🕯️<span>Eine kleine Lampe anmachen</span></div>
+              <div class="tip-tile">🌿<span>Ein paar Minuten in der Natur sein</span></div>
+              <div class="tip-tile">💛<span>Dir selbst etwas Nettes sagen</span></div>
+              <div class="tip-tile">📖<span>Ein kurzes Buch oder einen Absatz lesen</span></div>
+              <div class="tip-tile">🎨<span>Einfach ein paar Linien zeichnen</span></div>
+            </div>
+          </div>
+
+          <div class="category-block">
+            <h3>WENIGE SCHRITTE</h3>
+            <div class="tip-tile-row">
+              <div class="tip-tile">👣<span>5 Minuten Spaziergang</span></div>
+              <div class="tip-tile">🛏️<span>Bett machen</span></div>
+              <div class="tip-tile">🪴<span>Eine Pflanze anfassen</span></div>
+              <div class="tip-tile">🧺<span>Etwas aufräumen</span></div>
+              <div class="tip-tile">🚿<span>Kurzes Gesicht mit Wasser waschen</span></div>
+              <div class="tip-tile">🫖<span>Eine Tasse Tee oder Kakao</span></div>
+            </div>
+          </div>
+
+          <div class="category-block">
+            <h3>WENN ES BESONDERS SCHWER IST</h3>
+            <div class="tip-tile-row">
+              <div class="tip-tile">🛋️<span>Nur auf die Couch legen und kurz ausruhen</span></div>
+              <div class="tip-tile">📞<span>Jemandem kurz schreiben oder anrufen</span></div>
+              <div class="tip-tile">🧸<span>Ein Lieblingsstück in die Hand nehmen</span></div>
+              <div class="tip-tile">🌙<span>Die Lichter dimmen und bewusst langsamer werden</span></div>
+              <div class="tip-tile">🧁<span>Etwas Kleines Gutes essen</span></div>
+              <div class="tip-tile">💬<span>Nur sagen: „Ich brauche gerade Ruhe“</span></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <main class="screen" id="progressScreen">
+        <section class="screen-card">
+          <div class="section-title-row">
+            <div>
+              <p class="eyebrow">LIEBE</p>
+              <h2>Tagebuch</h2>
+            </div>
+          </div>
+
+          <div class="journal-card">
+            <div class="journal-card__header">
+              <div>
+                <p class="eyebrow">HEUTE</p>
+                <h3>Dein Tagebuch</h3>
+              </div>
+              <button class="ghost-button" id="journalClearButton" type="button">Neu</button>
+            </div>
+            <textarea id="journalTextarea" placeholder="Was möchtest du heute festhalten?"></textarea>
+            <div class="journal-actions">
+              <button class="primary-button journal-submit" id="journalSaveButton" type="button">Eintrag speichern</button>
+            </div>
+            <p class="journal-hint">Deine Einträge bleiben gespeichert und lassen sich später bearbeiten oder löschen.</p>
+          </div>
+
+          <div class="archive-card">
+            <div class="archive-card__header">
+              <h3>Deine Einträge</h3>
+              <span class="journal-count" id="journalCount">0 Einträge</span>
+            </div>
+            <div class="journal-entry-list" id="journalEntryList"></div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Hauptnavigation">
+        <button class="nav-item active" data-screen="home">🏠<span>Home</span></button>
+        <button class="nav-item" data-screen="rescue">🫶<span>Rescue</span></button>
+        <button class="nav-item" data-screen="tips">💡<span>Tipps</span></button>
+        <button class="nav-item" data-screen="progress">📖<span>Fortschritt</span></button>
+      </nav>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

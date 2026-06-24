@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tipps | Sonnenwölkchen</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">kleine Schritte, große Ruhe</p>
+          <h1>Sonnenwölkchen</h1>
+        </div>
+        <nav class="nav-pill" aria-label="Hauptnavigation">
+          <a href="index.html">Start</a>
+          <a class="active" href="tips.html">Tipps</a>
+          <a href="mood.html">Check-in</a>
+        </nav>
+      </header>
+
+      <main class="page-card">
+        <div class="page-heading">
+          <div>
+            <p class="soft-badge">🌼 heute nur ein kleiner Schritt</p>
+            <h2>Was hilft dir gerade?</h2>
+          </div>
+          <div class="progress-pill" id="progressPill">0 / 10</div>
+        </div>
+
+        <div class="tip-stage">
+          <div class="tip-card" id="tipCard">
+            <div class="tip-card__emoji" id="tipEmoji">☁️</div>
+            <h3 id="tipTitle">Lade deine Gedanken kurz herunter</h3>
+            <p id="tipText">Atme einmal tief ein und lass die Luft langsam wieder raus. Das reicht.</p>
+            <div class="tip-actions">
+              <button class="btn btn-secondary" id="dismissBtn">Wegwischen</button>
+              <button class="btn btn-primary" id="doneBtn">Ich mache das</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
